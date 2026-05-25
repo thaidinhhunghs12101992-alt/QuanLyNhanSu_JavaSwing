@@ -1,0 +1,64 @@
+HƯỚNG DẪN CHI TIẾT CHẠY PROJECT QUẢN LÝ NHÂN SỰ
+
+1. Yêu cầu máy tính
+- Máy tính Windows, macOS hoặc Linux.
+- Đã cài Java JDK 8 trở lên.
+- Kiểm tra JDK bằng lệnh: java -version và javac -version.
+
+2. Cách chạy nhanh trên Windows
+- Giải nén file QLNhanSu.zip.
+- Vào thư mục QLNhanSu.
+- Nhấp đôi file run.bat.
+- Nếu Windows hỏi quyền chạy, chọn Run anyway.
+- Chờ chương trình biên dịch và mở giao diện đăng nhập.
+
+3. Tài khoản đăng nhập
+- Tài khoản: admin
+- Mật khẩu: 123456
+
+4. Cách sử dụng chương trình
+- Tab Nhân viên: thêm, sửa, xóa, tìm kiếm nhân viên.
+- Tab Phòng ban: xem danh sách phòng ban.
+- Tab Chức vụ: xem danh sách chức vụ, hệ số lương, phụ cấp.
+- Tab Chấm công: nhập số ngày làm, ngày nghỉ, giờ tăng ca.
+- Tab Tính lương: nhập tháng/năm rồi bấm Tính lương.
+- Tab Thống kê: xem tổng nhân viên và số nhân viên theo phòng ban.
+
+5. Nơi lưu dữ liệu
+Dữ liệu được lưu trong thư mục data:
+- employees.csv: thông tin nhân viên.
+- departments.csv: phòng ban.
+- positions.csv: chức vụ.
+- attendance.csv: chấm công.
+- users.csv: tài khoản đăng nhập.
+
+6. Lỗi thường gặp
+- Nếu báo javac is not recognized: máy chưa cài JDK hoặc chưa cấu hình PATH.
+- Nếu chữ tiếng Việt bị lỗi: chạy bằng CMD/PowerShell hỗ trợ UTF-8 hoặc dùng VS Code/NetBeans.
+- Nếu không mở được giao diện: kiểm tra lại lệnh java -version.
+
+7. Gợi ý nâng cấp
+- Thêm cơ sở dữ liệu MySQL.
+- Thêm phân quyền chi tiết.
+- Thêm chức năng xuất Excel/PDF.
+- Thêm quản lý hợp đồng lao động.
+- Thêm quản lý nghỉ phép.
+
+8. Cập nhật trong bản chỉnh sửa này
+- Tab Nhân viên: ô Phòng ban và Công việc/Chức vụ đã cho phép tự nhập tay.
+  Ví dụ có thể nhập trực tiếp: Phòng Marketing, Phòng IT, Nhân viên bán hàng.
+- Nếu phòng ban/chức vụ chưa có, chương trình tự thêm vào file data/departments.csv hoặc data/positions.csv.
+- Chức vụ mới tự thêm sẽ có hệ số lương mặc định 1.0 và phụ cấp 0. Có thể sửa trực tiếp trong file data/positions.csv nếu muốn đổi hệ số/phụ cấp.
+- Tab Tính lương: đã mở rộng độ rộng cột Lương cơ bản và Tổng lương để hiển thị số tiền lớn hơn 10,000,000.
+- Tab Tính lương: nhân viên chưa có chấm công trong tháng vẫn hiển thị, cột Ghi chú sẽ báo Chưa có dữ liệu chấm công tháng này.
+
+9. Cách nhập lương đúng
+Có thể nhập một trong hai dạng:
+- 10000000
+- 10,000,000
+Không nên nhập kèm chữ VNĐ trong ô lương.
+
+10. Các file code đã chỉnh chính
+- src/com/qlns/ui/EmployeePanel.java
+- src/com/qlns/ui/SalaryPanel.java
+- src/com/qlns/data/DataStore.java

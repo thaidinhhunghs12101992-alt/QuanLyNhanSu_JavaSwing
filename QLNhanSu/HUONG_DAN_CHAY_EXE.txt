@@ -1,0 +1,27 @@
+HƯỚNG DẪN CHẠY FILE EXE - PHẦN MỀM QUẢN LÝ NHÂN SỰ
+
+1. Giải nén file ZIP.
+2. Mở thư mục QLNhanSu.
+3. Nhấp đôi file QLNhanSu.exe để chạy chương trình.
+
+Tài khoản đăng nhập mẫu:
+Username: admin
+Password: 123456
+
+Lưu ý quan trọng:
+- File QLNhanSu.exe cần nằm cùng thư mục với QLNhanSu.jar.
+- Máy tính phải cài Java JDK hoặc Java Runtime.
+- Nếu nhấp đôi QLNhanSu.exe không chạy, mở CMD tại thư mục này và chạy:
+
+  java -jar QLNhanSu.jar
+
+- Nếu báo lỗi không nhận lệnh java, hãy cài Java JDK rồi mở lại CMD.
+
+Cách biên dịch lại từ code nguồn:
+1. Mở CMD trong thư mục QLNhanSu.
+2. Chạy lệnh:
+   javac -encoding UTF-8 -d out src/com/qlns/*.java src/com/qlns/*/*.java
+3. Tạo lại file JAR:
+   jar cfm QLNhanSu.jar manifest.txt -C out .
+4. Chạy:
+   java -jar QLNhanSu.jar
